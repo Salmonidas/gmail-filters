@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://app.lemonsqueezy.com https://assets.lemonsqueezy.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://app.lemonsqueezy.com https://assets.lemonsqueezy.com https://salmonidas.lemonsqueezy.com" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
   <title>Gmail Filter Builder</title>
   <meta name="description" content="Visual builder for advanced Gmail search filters. No syntax to memorise, no backend, no build step. 30+ languages supported." />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1A73E8" />
@@ -25,7 +25,6 @@
   <meta name="apple-mobile-web-app-title" content="Gmail Filters" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="assets/css/styles.css?v=6" />
-  <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link" data-i18n="app.skip_to_content">Skip to main content</a>
@@ -451,11 +450,11 @@
       <div class="modal-body">
         <p class="modal-desc" data-i18n="support.modal_desc"></p>
         <div class="donation-options">
-          <button class="donation-option donation-option-primary" data-choice="lemonsqueezy">
+          <button type="button" class="donation-option donation-option-primary" data-choice="stripe">
             <span class="donation-option-emoji" aria-hidden="true">☕</span>
-            <span class="donation-option-text" data-i18n="support.option_lemon"></span>
+            <span class="donation-option-text" data-i18n="support.option_stripe"></span>
           </button>
-          <button class="donation-option donation-option-secondary" data-choice="github">
+          <button type="button" class="donation-option donation-option-secondary" data-choice="github">
             <span class="donation-option-emoji" aria-hidden="true">🐙</span>
             <span class="donation-option-text" data-i18n="support.option_github"></span>
           </button>
@@ -520,7 +519,7 @@
 </div><!-- /app-shell -->
 
 <!-- ── Entry point (ES module) ── -->
-<script type="module" src="assets/js/main.js?v=5"></script>
+<script type="module" src="assets/js/main.js?v=6"></script>
 
 </body>
 </html> 

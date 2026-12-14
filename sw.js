@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gmail-builder-v1.4.0';
+const CACHE_NAME = 'gmail-builder-v1.4.1';
 
 const ASSETS = [
   './',
@@ -8,7 +8,7 @@ const ASSETS = [
   './assets/img/icon-192.png',
   './assets/img/icon-512.png',
   './assets/css/styles.css?v=6',
-  './assets/js/main.js?v=5',
+  './assets/js/main.js?v=6',
   './assets/js/ui.js',
   './assets/js/query-builder.js',
   './assets/js/examples.js',

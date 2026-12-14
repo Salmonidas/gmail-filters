@@ -109,7 +109,17 @@ export function initUI(i18n, state, deps = {}) {
   let deferredPrompt = null;
 
   const GITHUB_SPONSORS_URL = 'https://github.com/sponsors/Salmonidas';
-  const LEMON_CHECKOUT_URL = 'https://salmonidas.lemonsqueezy.com/checkout/buy/61c04df0-3855-4fff-87ca-fe084713823e?embed=1';
+  const STRIPE_PAYMENT_LINK_URL = 'https://buy.stripe.com/dRm5kF6Hueku8X61139k400';
+  let isDonationProcessing = false;
+
+  function buildStripePaymentLinkUrl(locale) {
+    const url = new URL(STRIPE_PAYMENT_LINK_URL);
+    if (locale) {
+      url.searchParams.set('locale', String(locale).toLowerCase().split('-')[0]);
+    }
+    url.searchParams.set('client_reference_id', 'gmail-filters');
+    return url.toString();
+  }
 
   function getTree() {
     if (!state.filterTree || state.filterTree.kind !== 'group' || !Array.isArray(state.filterTree.children)) {
@@ -219,27 +229,32 @@ export function initUI(i18n, state, deps = {}) {
           closeDonationModal();
         }
       });
-      document.querySelector('.donation-option[data-choice="lemonsqueezy"]')?.addEventListener('click', handleLemonSqueezyClick);
+      document.querySelector('.donation-option[data-choice="stripe"]')?.addEventListener('click', handleStripeClick);
       document.querySelector('.donation-option[data-choice="github"]')?.addEventListener('click', handleGithubClick);
     }
   }
 
   function handleGithubClick() {
-    window.open(GITHUB_SPONSORS_URL, '_blank', 'noopener,noreferrer');
-    closeDonationModal();
+    if (isDonationProcessing) return;
+    isDonationProcessing = true;
+    try {
+      window.open(GITHUB_SPONSORS_URL, '_blank', 'noopener,noreferrer');
+      closeDonationModal();
+    } finally {
+      window.setTimeout(() => { isDonationProcessing = false; }, 500);
+    }
   }
 
-  function handleLemonSqueezyClick() {
-    if (typeof window !== 'undefined' && window.createLemonSqueezy) {
-      window.createLemonSqueezy();
-      if (window.LemonSqueezy) {
-        window.LemonSqueezy.Url.Open(LEMON_CHECKOUT_URL);
-        closeDonationModal();
-        return;
-      }
+  function handleStripeClick() {
+    if (isDonationProcessing) return;
+    isDonationProcessing = true;
+    try {
+      const targetUrl = buildStripePaymentLinkUrl(i18n.currentLocale());
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      closeDonationModal();
+    } finally {
+      window.setTimeout(() => { isDonationProcessing = false; }, 500);
     }
-    window.open(LEMON_CHECKOUT_URL, '_blank', 'noopener,noreferrer');
-    closeDonationModal();
   }
 
   function initPWAInstall() {
